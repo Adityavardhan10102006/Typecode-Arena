@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "description": "Write a function that reverses a string. The input string is given as a single line. Return the reversed string.",
+    "examples": [
+      { "input": "hello", "output": "olleh" },
+      { "input": "world", "output": "dlrow" }
+    ],
+    "testCases": [
+      { "input": "hello", "expected": "olleh" },
+      { "input": "world", "expected": "dlrow" }
+    ],
+    "hiddenTestCases": [
+      { "input": "abcdef", "expected": "fedcba" },
+      { "input": "racecar", "expected": "racecar" },
+      { "input": "TypeCode", "expected": "edoCepyT" },
+      { "input": "a", "expected": "a" }
+    ],
+    "starterCode": {
+      "javascript": "// Read input from stdin\nconst readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin });\nrl.on('line', (line) => {\n  // Write your solution here\n  console.log(line.split('').reverse().join(''));\n  rl.close();\n});",
+      "python": "s = input()\nprint(s[::-1])",
+      "cpp": "#include<bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s;\n  cin >> s;\n  reverse(s.begin(), s.end());\n  cout << s << endl;\n  return 0;\n}"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Palindrome Check",
+    "difficulty": "Easy",
+    "description": "Given a string, determine if it is a palindrome. A palindrome reads the same forward and backward. Print 'true' if it is a palindrome, 'false' otherwise.",
+    "examples": [
+      { "input": "madam", "output": "true" },
+      { "input": "hello", "output": "false" }
+    ],
+    "testCases": [
+      { "input": "madam", "expected": "true" },
+      { "input": "hello", "expected": "false" }
+    ],
+    "hiddenTestCases": [
+      { "input": "racecar", "expected": "true" },
+      { "input": "level", "expected": "true" },
+      { "input": "world", "expected": "false" },
+      { "input": "a", "expected": "true" }
+    ],
+    "starterCode": {
+      "javascript": "const readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin });\nrl.on('line', (line) => {\n  const s = line.trim();\n  const reversed = s.split('').reverse().join('');\n  console.log(s === reversed ? 'true' : 'false');\n  rl.close();\n});",
+      "python": "s = input().strip()\nprint('true' if s == s[::-1] else 'false')",
+      "cpp": "#include<bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s;\n  cin >> s;\n  string r = s;\n  reverse(r.begin(), r.end());\n  cout << (s == r ? \"true\" : \"false\") << endl;\n  return 0;\n}"
+    }
+  },
+  {
+    "id": 3,
+    "title": "Find Duplicates",
+    "difficulty": "Medium",
+    "description": "Given a list of integers (space-separated on one line), find all duplicate elements and print them in sorted order, one per line. If no duplicates exist, print 'none'.",
+    "examples": [
+      { "input": "1 2 2 3", "output": "2" },
+      { "input": "4 5 6 4 7 5", "output": "4\n5" }
+    ],
+    "testCases": [
+      { "input": "1 2 2 3", "expected": "2" },
+      { "input": "4 5 6 4 7 5", "expected": "4\n5" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 1 1 2 3", "expected": "1" },
+      { "input": "10 20 30", "expected": "none" },
+      { "input": "5 3 5 3 7 7", "expected": "3\n5\n7" },
+      { "input": "1", "expected": "none" }
+    ],
+    "starterCode": {
+      "javascript": "const readline = require('readline');\nconst rl = readline.createInterface({ input: process.stdin });\nrl.on('line', (line) => {\n  const nums = line.trim().split(' ').map(Number);\n  const seen = new Set();\n  const dups = new Set();\n  nums.forEach(n => { if (seen.has(n)) dups.add(n); else seen.add(n); });\n  if (dups.size === 0) console.log('none');\n  else [...dups].sort((a,b)=>a-b).forEach(d => console.log(d));\n  rl.close();\n});",
+      "python": "nums = list(map(int, input().split()))\nseen = set()\ndups = set()\nfor n in nums:\n    if n in seen:\n        dups.add(n)\n    else:\n        seen.add(n)\nif not dups:\n    print('none')\nelse:\n    for d in sorted(dups):\n        print(d)",
+      "cpp": "#include<bits/stdc++.h>\nusing namespace std;\nint main(){\n  vector<int> nums;\n  string line;\n  getline(cin, line);\n  istringstream iss(line);\n  int x;\n  while(iss >> x) nums.push_back(x);\n  map<int,int> freq;\n  for(int n : nums) freq[n]++;\n  vector<int> dups;\n  for(auto& p : freq) if(p.second > 1) dups.push_back(p.first);\n  if(dups.empty()) cout << \"none\" << endl;\n  else for(int d : dups) cout << d << endl;\n  return 0;\n}"
+    }
+  }
+]

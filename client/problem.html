@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor | TypeCode Arena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">&lt;/&gt;</div>
+      <span class="logo-text-type">Type</span><span class="logo-text-code">Code</span> <span class="logo-text-arena">Arena</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="problems.html">← Back to Problems</a></li>
+    </ul>
+  </nav>
+
+  <main class="editor-layout">
+    <!-- LEFT: Problem details -->
+    <section class="problem-panel" id="problem-panel">
+      <!-- Injected by editor.js -->
+    </section>
+
+    <!-- RIGHT: Code Editor & Console -->
+    <section class="editor-panel">
+      
+      <!-- Toolbar -->
+      <div class="editor-toolbar">
+        <div class="editor-toolbar-left">
+          <select id="lang-select" class="lang-select">
+            <option value="javascript">JavaScript (Node)</option>
+            <option value="python">Python 3</option>
+            <option value="cpp">C++ (GCC)</option>
+          </select>
+          
+          <button id="btn-typewriter" class="btn btn-sm btn-ghost" title="Animate code typing">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            Replay Typing
+          </button>
+          
+          <div class="speed-control hidden" id="speed-control-box">
+            <span>Speed</span>
+            <input type="range" class="speed-slider" id="type-speed" min="5" max="150" value="30">
+          </div>
+        </div>
+
+        <div class="editor-toolbar-right">
+          <button id="btn-run" class="btn btn-sm btn-ghost">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Run
+          </button>
+          <button id="btn-submit" class="btn btn-sm btn-primary">
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Area -->
+      <textarea id="code-editor" class="code-editor" spellcheck="false" placeholder="Write your solution here..."></textarea>
+
+      <!-- Console Panel -->
+      <div class="console-panel">
+        <div class="console-header">
+          <div class="console-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Output Console
+          </div>
+          <span id="console-status" class="console-badge hidden"></span>
+        </div>
+        <div class="console-body" id="console-output">
+          <div class="out-muted">Console output will appear here. Run code to sample tests, submit for final verdict.</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Verdict Modal (Overlay) -->
+  <div class="verdict-overlay" id="verdict-overlay">
+    <div class="verdict-modal">
+      <div id="verdict-icon" class="verdict-icon">🏆</div>
+      <h2 id="verdict-title" class="verdict-title">Accepted</h2>
+      <p id="verdict-details" class="verdict-details">Passed all hidden test cases.</p>
+      <button class="btn btn-ghost" onclick="document.getElementById('verdict-overlay').classList.remove('show')">Close</button>
+    </div>
+  </div>
+
+  <!-- Global UI Elements -->
+  <div id="toast-container"></div>
+  <div id="spinner-overlay" class="spinner-overlay">
+    <div class="spinner"></div>
+    <div class="spinner-label" id="spinner-label">Running...</div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

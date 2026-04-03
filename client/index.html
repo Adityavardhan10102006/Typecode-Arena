@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeCode Arena - Code. Animate. Conquer.</title>
+  <meta name="description" content="A LeetCode-like platform with animated typewriter code replay.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="gradient-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">&lt;/&gt;</div>
+      <span class="logo-text-type">Type</span><span class="logo-text-code">Code</span> <span class="logo-text-arena">Arena</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="problems.html">Problems</a></li>
+      <li><a href="https://github.com" target="_blank">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <!-- Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-badge">
+      <div class="dot"></div>
+      Beta Access
+    </div>
+
+    <h1 class="hero-title">
+      Master Coding.<br>
+      <span class="gradient-text">Typewriter Replays.</span>
+    </h1>
+    
+    <p class="hero-subtitle">Solve problems, submit solutions, and watch your thought process unfold.<br>No databases. Pure in-memory speed.</p>
+
+    <div class="hero-cta">
+      <a href="problems.html" class="btn btn-primary btn-hero">
+        Start Coding
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+      <a href="#stats" class="btn btn-ghost btn-hero">View Leaderboard</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats" id="stats">
+      <div class="stat-item">
+        <div class="stat-value">JS/PY/C++</div>
+        <div class="stat-label">Supported Languages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">&lt; 100ms</div>
+        <div class="stat-label">Execution Time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">Judge0</div>
+        <div class="stat-label">Engine Powered</div>
+      </div>
+    </div>
+
+    <!-- Code Preview Snippet -->
+    <div class="code-preview">
+      <div class="code-preview-header">
+        <div class="dot-red"></div>
+        <div class="dot-yellow"></div>
+        <div class="dot-green"></div>
+      </div>
+      <pre><code><span class="code-kw">function</span> <span class="code-fn">reverseString</span>(s) {
+  <span class="code-kw">return</span> s.<span class="code-fn">split</span>(<span class="code-str">''</span>).<span class="code-fn">reverse</span>().<span class="code-fn">join</span>(<span class="code-str">''</span>);
+}
+
+<span class="code-cmt">// Run tests</span>
+<span class="code-var">console</span>.<span class="code-fn">log</span>(<span class="code-fn">reverseString</span>(<span class="code-str">"hello"</span>));
+<span class="code-cmt">/* Output: "olleh" */</span></code></pre>
+    </div>
+  </main>
+
+  <!-- Global UI Elements -->
+  <div id="toast-container"></div>
+  <div id="spinner-overlay" class="spinner-overlay">
+    <div class="spinner"></div>
+    <div class="spinner-label" id="spinner-label">Loading...</div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
